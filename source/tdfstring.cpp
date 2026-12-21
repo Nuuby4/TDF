@@ -1,6 +1,6 @@
 // Copyright Nuuby. All Rights Reserved.
 
-#include <TDF-Library/include/tdfstring.h>
+#include <TDF/include/tdfstring.h>
 
 // @TODO make a base tdf file for includes
 #include <string.h>
