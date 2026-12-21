@@ -13,9 +13,9 @@ namespace TDF
 class TdfString
 {
 public:
-    explicit TdfString(void* allocator);
-    TdfString(const TdfString& value, void* allocator);
-    TdfString(const char* value, void* allocator);
+    TdfString(void* allocator = nullptr);
+    TdfString(const TdfString& value, void* allocator = nullptr);
+    TdfString(const char* value, void* allocator = nullptr);
 
     TdfString(const TdfString& value)
         : TdfString(value, value.m_allocator)
