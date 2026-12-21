@@ -13,9 +13,13 @@ namespace TDF
 class TdfString
 {
 public:
-    TdfString(void* allocator);
-    TdfString(const char* value, void* allocator);
+    explicit TdfString(void* allocator);
     TdfString(const TdfString& value, void* allocator);
+    TdfString(const char* value, void* allocator);
+
+    TdfString(const TdfString& value)
+        : TdfString(value, value.m_allocator)
+    {}
 
     ~TdfString()
     { 
@@ -23,7 +27,7 @@ public:
     }
 
     void release();
-    void set(const char* value, uint32_t length = 0, void* allocator = nullptr);
+    void set(const char* value, uint32_t length = 0);
 
     TdfString& operator=(const char* value) 
     {
@@ -46,7 +50,6 @@ public:
     {
         return strcmp(m_string, cmp.m_string) == 0;
     }
-
 
     uint32_t length() const
     {

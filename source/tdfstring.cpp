@@ -22,7 +22,7 @@ TdfString::TdfString(const char* value, void* allocator)
     , m_ownsMemory(0)
     , m_allocator(allocator)
 {
-    set(value, 0, 0);
+    set(value, 0);
 }
 
 TdfString::TdfString(const TdfString& value, void* allocator)
@@ -31,41 +31,40 @@ TdfString::TdfString(const TdfString& value, void* allocator)
     , m_ownsMemory(0)
     , m_allocator(allocator)
 {
-    set(value.m_string, value.length(), 0);
+    set(value.m_string, value.length());
 }
 
-void TdfString::set(const char* value, uint32_t length, void* allocator)
+void TdfString::set(const char* value, uint32_t length)
 {
     if (!value || !*value)
     {
-        if (m_string != '\0')
+        release();
+        return;
+    }
+
+    uint32_t len = length ? length : static_cast<uint32_t>(strlen(value));
+
+    if (m_ownsMemory && len <= m_length)
+    {
+        memmove(m_string, value, len);
+    }
+    else
+    {
+        char* buffer = ALLOC(m_allocator, len + 1);
+        if (!buffer)
         {
-            release();
+            return;
         }
 
-        return;
-    }
-
-    if (value == m_string)
-    {
-        return;
-    }
-
-    uint32_t size = length ? length + 1 : strlen(value) + 1;
-
-    if (!m_ownsMemory || m_string == &EMPTY_STRING || size - 1 > length)
-    {
+        memcpy(buffer, value, len);
         release();
 
+        m_string = buffer;
         m_ownsMemory = true;
 
-        // Allocates using a user-defined allocator
-        m_string = ALLOC(m_allocator, size);
     }
 
-    memcpy(m_string, value, size);
-
-    m_length = size - 1;
+    m_length = len;
     m_string[m_length] = EMPTY_STRING;
 }
 
