@@ -50,7 +50,7 @@ void TdfString::set(const char* value, uint32_t length)
     }
     else
     {
-        char* buffer = ALLOC(m_allocator, len + 1);
+        char* buffer = m_allocator ? ALLOC(m_allocator, len + 1) : m_string;
         if (!buffer)
         {
             return;
@@ -61,11 +61,10 @@ void TdfString::set(const char* value, uint32_t length)
 
         m_string = buffer;
         m_ownsMemory = true;
-
     }
 
     m_length = len;
-    m_string[m_length] = EMPTY_STRING;
+    m_string[m_length] = '\0';
 }
 
 void TdfString::release()
@@ -75,7 +74,10 @@ void TdfString::release()
         if (m_string && m_string != &EMPTY_STRING)
         {
             // Deallocates using the user-defined allocator
-            DEALLOC(m_allocator, m_string, 0);
+            if (m_allocator)
+            {
+                DEALLOC(m_allocator, m_string, 0);
+            }
         }
     }
 

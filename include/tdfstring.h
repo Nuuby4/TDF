@@ -17,10 +17,6 @@ public:
     TdfString(const TdfString& value, void* allocator = nullptr);
     TdfString(const char* value, void* allocator = nullptr);
 
-    TdfString(const TdfString& value)
-        : TdfString(value, value.m_allocator)
-    {}
-
     ~TdfString()
     { 
         release(); 
